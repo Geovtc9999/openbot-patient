@@ -20,7 +20,6 @@ services:
       - --redirect-url=https://patient.medicalcity.ai/oauth2/callback
       - --scope=openid profile email
       - --oidc-email-claim=email
-      - --user-id-claim=sub
       - --authenticated-emails-file=/etc/oauth2-proxy/allowed-users
       - --code-challenge-method=S256
       - --insecure-oidc-skip-nonce=false
