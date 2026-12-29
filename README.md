@@ -35,6 +35,13 @@ Aucun agent n'existe encore sur un serveur neuf (le modèle se choisit à la cr�
 2. Sélectionner le serveur **MedicalCity-Patient**.
 3. Créer un agent ou ouvrir les réglages d'un agent existant → choisir le modèle **Kimi K3** (`kimi-medicalcity/k3`) du fournisseur **Kimi MedicalCity**.
 
+
+### Agent « Assistant Patient » créé et validé de bout en bout
+- Agent **Assistant Patient** (id `agent-7c4190cb-c58b-4390-95f4-0cf423fa32c4`) créé via la Team API officielle du serveur avec `provider = "opencode"`, `model = "kimi-medicalcity/k3"` (Kimi K3, effort `medium`).
+- Fichier d’instructions `AGENTS.md` présent dans son espace de travail `/data/OpenBot/Agents/agent-7c4190cb-c58b-4390-95f4-0cf423fa32c4/` : pré-consultation en français avec vouvoiement, non-diagnostic, jamais de prescription, consigne d’urgence 15/112, « Synthèse pour le médecin ».
+- Deux échanges réels validés dans OpenBot (messages `itemType = final_answer`, `status = completed`, `activeTurnId = null`), et consommation de tokens confirmée dans `agent_usage_records` (`provider = opencode`, `model = kimi-medicalcity/k3`).
+- Un autre agent (« Co-Patient »), créé par l’utilisateur depuis l’interface OpenBot, coexiste sur le même serveur et n’a pas été modifié.
+
 ## Configuration SSO Casdoor (oauth2-proxy)
 - Issuer OIDC : `https://auth.medicalcity.ai`
 - Application Casdoor : `app-openbot-patient` (organisation `medicalcity`, client ID `21862e00e1b3567e3ac4254a`), créée via l'API admin Casdoor.
