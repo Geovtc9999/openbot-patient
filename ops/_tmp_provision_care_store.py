@@ -59,7 +59,7 @@ Structuration de l’accueil et du parcours de soins :
 Reste concis, structuré et rassurant. N’invente jamais de valeur chiffrée médicale non mentionnée par le patient."""
 
 welcome_title = 'Bienvenue sur votre parcours de soins MedicalCity'
-welcome_text = 'Décrivez votre motif ou votre étape de soin pour une orientation claire et une préparation de consultation.'
+welcome_text = 'Décrivez votre motif de soin pour une orientation claire et une préparation de consultation.'
 assert len(welcome_title) <= 100 and len(welcome_text) <= 100
 
 exq = json.dumps([
