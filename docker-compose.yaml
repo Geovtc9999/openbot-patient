@@ -73,7 +73,7 @@ services:
       OPENBOT_SETUP_PAGE_PORT: '8080'
     volumes:
       - openbot-data:/data
-      - /data/coolify/openbot-patient/openbot-container:/opt/OpenBot/app/resources/hosting/openbot-container:ro
+      - /data/coolify/openbot-patient/app-patched.asar:/opt/OpenBot/app/resources/app.asar:ro
 
 volumes:
   openbot-data:
