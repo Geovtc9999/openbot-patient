@@ -11,23 +11,25 @@ with open(P, 'rb') as f:
     ds = 8 + pt
 
 
-def find(n, p):
-    if p in n:
-        return n[p]
-    for k, v in n.items():
-        if 'files' in v:
-            r = find(v['files'], p)
-            if r is not None:
-                return r
+def get_path(files, path):
+    parts = path.split('/')
+    node = files
+    for i, part in enumerate(parts):
+        entry = node[part]
+        if i < len(parts) - 1:
+            node = entry['files']
+        else:
+            return entry
     return None
 
 
-cur = find(hdr['files'], 'out/main/start.js')
+cur = get_path(hdr['files'], 'out/main/start.js')
 off = ds + int(cur['offset'])
 size = cur['size']
 with open(P, 'rb') as f:
     f.seek(off)
     original = f.read(size).decode('utf-8')
+assert '// src/main/start.ts' in original, original[:120]
 
 prefix = "import('node:inspector').then(m=>m.open(9230,'127.0.0.1')).catch(e=>process.stderr.write('inspector-err:'+e.message+'\\n'));\\n"
 # prefix currently contains literal \n escapes? Build real newline cleanly:
