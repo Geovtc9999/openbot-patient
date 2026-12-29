@@ -71,9 +71,9 @@ services:
       - '8080'
     environment:
       OPENBOT_SETUP_PAGE_PORT: '8080'
-      NODE_OPTIONS: '--require=/data/cdp-hook.js'
     volumes:
       - openbot-data:/data
+      - /data/coolify/openbot-patient/openbot-container:/opt/OpenBot/app/resources/hosting/openbot-container:ro
 
 volumes:
   openbot-data:
