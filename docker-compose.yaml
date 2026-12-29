@@ -35,6 +35,30 @@ services:
       - --pass-host-header=true
       - --reverse-proxy=true
       - --proxy-websockets=true
+  kimi-gateway:
+    image: python:3.12-slim-bookworm
+    restart: unless-stopped
+    command:
+      - python
+      - /app/kimi_proxy.py
+    working_dir: /app
+    environment:
+      KIMI_API_KEY: '${KIMI_API_KEY}'
+      TZ: 'Europe/Paris'
+    volumes:
+      - /data/coolify/openbot-patient/kimi_proxy.py:/app/kimi_proxy.py:ro
+    expose:
+      - '8765'
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=5); sys.exit(0 if r.status==200 else 1)"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
   openbot:
     image: ghcr.io/openbot-hub/openbot:0.97.0
     restart: unless-stopped
