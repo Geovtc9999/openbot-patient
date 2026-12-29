@@ -93,4 +93,4 @@ export OPENBOT_SERVER=1
   "${XDG_CONFIG_HOME:-$HOME/.config}/OpenBot" 30 20 </dev/null &)
 echo "$$" >"$XDG_RUNTIME_DIR/openbot.pid"
 umask "$app_umask"
-exec /opt/OpenBot/app/openbot --password-store=gnome-libsecret --remote-debugging-port=9222 --remote-allow-origins=* "${chromium[@]}"
+exec /opt/OpenBot/app/openbot /data/app-extracted --password-store=gnome-libsecret --remote-debugging-port=9222 --remote-allow-origins=* "${chromium[@]}"
