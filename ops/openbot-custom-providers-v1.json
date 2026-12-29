@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "kimi-medicalcity",
+      "name": "Kimi MedicalCity",
+      "baseUrl": "http://kimi-gateway:8765/v1",
+      "models": [
+        {
+          "id": "k3",
+          "name": "Kimi K3",
+          "contextWindow": 262144,
+          "maxOutput": 32768
+        },
+        {
+          "id": "k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "contextWindow": 262144,
+          "maxOutput": 32768
+        },
+        {
+          "id": "k3-256k",
+          "name": "Kimi K3 256K",
+          "contextWindow": 262144,
+          "maxOutput": 32768
+        },
+        {
+          "id": "kimi-for-coding",
+          "name": "Kimi for Coding",
+          "contextWindow": 262144,
+          "maxOutput": 32768
+        }
+      ],
+      "secret": null
+    }
+  ]
+}
