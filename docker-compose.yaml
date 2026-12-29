@@ -1,14 +1,41 @@
 services:
   gateway:
-    image: nginx:1.27-alpine
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
     restart: unless-stopped
     expose:
-      - '80'
+      - '4180'
     depends_on:
       - openbot
+    environment:
+      OAUTH2_PROXY_CLIENT_ID: '${OAUTH2_PROXY_CLIENT_ID}'
+      OAUTH2_PROXY_CLIENT_SECRET: '${OAUTH2_PROXY_CLIENT_SECRET}'
+      OAUTH2_PROXY_COOKIE_SECRET: '${OAUTH2_PROXY_COOKIE_SECRET}'
     volumes:
-      - /data/coolify/openbot-patient/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - /data/coolify/openbot-patient/htpasswd:/etc/nginx/.htpasswd:ro
+      - /data/coolify/openbot-patient/allowed-users:/etc/oauth2-proxy/allowed-users:ro
+    command:
+      - --http-address=0.0.0.0:4180
+      - --upstream=http://openbot:8080
+      - --provider=oidc
+      - --oidc-issuer-url=https://auth.medicalcity.ai
+      - --redirect-url=https://patient.medicalcity.ai/oauth2/callback
+      - --scope=openid profile email
+      - --oidc-email-claim=email
+      - --user-id-claim=sub
+      - --authenticated-emails-file=/etc/oauth2-proxy/allowed-users
+      - --code-challenge-method=S256
+      - --insecure-oidc-skip-nonce=false
+      - --insecure-oidc-allow-unverified-email=true
+      - --cookie-name=__Host-openbot
+      - --cookie-secure=true
+      - --cookie-httponly=true
+      - --cookie-samesite=lax
+      - --cookie-expire=8h
+      - --cookie-refresh=0
+      - --skip-provider-button=true
+      - --skip-auth-preflight=false
+      - --pass-host-header=true
+      - --reverse-proxy=true
+      - --proxy-websockets=true
   openbot:
     image: ghcr.io/openbot-hub/openbot:0.97.0
     restart: unless-stopped
