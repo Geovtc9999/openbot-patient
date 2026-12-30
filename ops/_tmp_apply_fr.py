@@ -5,7 +5,7 @@ import urllib.request
 OA = 'openagent-3d8xdgl6naafli0jgpjhzgfn'
 NEW_NAME = 'main.f20000dd5f5c17.js'
 
-fr_nested = json.loads(urllib.request.urlopen('https://raw.githubusercontent.com/Geovtc9999/openbot-patient/main/ops/_tmp_fr_data.json', timeout=60).read().decode('utf-8'))
+fr_nested = json.loads(urllib.request.urlopen('https://raw.githubusercontent.com/Geovtc9999/openbot-patient/5851ae8556e476ea40c4810bfd82d929ef277015/ops/_tmp_fr_data.json', timeout=60).read().decode('utf-8'))
 assert len(fr_nested) == 30
 
 subprocess.run(['docker', 'exec', OA, 'cp', '/files/openagent/custom/main.original.js', '/web/build/static/js/main.dd5f5c17.js'], check=True)
