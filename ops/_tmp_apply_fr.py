@@ -85,10 +85,11 @@ def build_patched_js(src_text, fr_nested):
 
 
 def build_custom_index(index_html, new_name, logo_url):
-    # Retire toute ancienne version de notre bootstrap
+    # Retire toute ancienne version de notre bootstrap (avec marqueurs OU ancienne version non marquée)
     index_html = re.sub(re.escape(INDEX_START) + r'.*?' + re.escape(INDEX_END), '', index_html, flags=re.S)
+    index_html = re.sub(r'<script>(?:(?!</script>).)*code=guest-user(?:(?!</script>).)*</script>', '', index_html, flags=re.S)
     # Retire le script principal d'origine (il sera chargé dynamiquement par le bootstrap)
-    index_html = re.sub(r'<script defer="defer" src="/static/js/main\.[a-f0-9]+\.js"></script>', '', index_html)
+    index_html = re.sub(r'<script[^>]*src="/static/js/main\.[a-f0-9]+\.js"[^>]*></script>', '', index_html)
     logo_img = f'<img src="{logo_url}" alt="MedicalCity" style="height:64px;max-width:280px;object-fit:contain;margin-bottom:20px"/>' if logo_url else ''
     bootstrap = f'''{INDEX_START}
 <script>
@@ -117,7 +118,9 @@ def build_custom_index(index_html, new_name, logo_url):
 </script>
 {INDEX_END}'''
     assert '</body>' in index_html
-    return index_html.replace('</body>', bootstrap + '</body>')
+    result = index_html.replace('</body>', bootstrap + '</body>')
+    assert result.count('<script') == 1, f'nombre de balises script inattendu: {result.count("<script")}'
+    return result
 
 
 def sh(cmd, input_bytes=None, check=True):
@@ -173,7 +176,7 @@ def verify_e2e(new_name):
     opener.addheaders = [('User-Agent', 'Mozilla/5.0')]
 
     html = opener.open(DOMAIN + '/', timeout=30).read().decode('utf-8')
-    assert f'/static/js/{new_name}' in html and INDEX_START in html, 'index.html servi ne référence pas le bundle patché'
+    assert f'/static/js/{new_name}' in html and INDEX_START in html and html.count('<script') == 1, 'index.html servi invalide (script multiple ou bundle non référencé)'
     print('[OK] GET / sert index.html avec le bundle', new_name)
 
     js = opener.open(f'{DOMAIN}/static/js/{new_name}', timeout=60).read().decode('utf-8')
