@@ -1,10 +1,10 @@
 import json
-import subprocess
+import subprocess, urllib.request
 
 OA = 'openagent-3d8xdgl6naafli0jgpjhzgfn'
 MAIN_REL = 'static/js/main.dd5f5c17.js'
 
-fr_nested = json.loads(subprocess.check_output(['curl', '-fsSL', 'https://raw.githubusercontent.com/Geovtc9999/openbot-patient/50057c087e63858429f636ed201df33d63ee8b54/ops/_tmp_fr_data.json'], timeout=60).decode('utf-8'))
+fr_nested = json.loads(urllib.request.urlopen('https://raw.githubusercontent.com/Geovtc9999/openbot-patient/main/ops/_tmp_fr_data.json', timeout=60).read().decode('utf-8'))
 assert len(fr_nested) == 30, f'unexpected namespaces: {len(fr_nested)}'
 
 subprocess.run(['docker', 'cp', f'{OA}:/web/build/{MAIN_REL}', '/tmp/main.orig.js'], check=True)
